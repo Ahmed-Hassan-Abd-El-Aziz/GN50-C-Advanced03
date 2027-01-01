@@ -246,5 +246,47 @@ internal class Program
             Console.WriteLine();
         }
         #endregion
+        #region Question 6
+        // Exercise 6: Browser History (Undo)
+        // Create a Stack<string> for browser history
+        // 1. Push 5 URLs: "google.com", "github.com", "stackoverflow.com",
+        //    "youtube.com", "claude.ai"
+        // 2. Use Peek to see the current page (top of stack)
+        // 3. Press "back" 3 times using Pop - print each page you leave
+        // 4. Print the current page after going back
+        // 5. Try TryPop on an empty stack - what happens?
+        {
+            // Stack<T> is LIFO: the last page pushed is the current page.
+            var history = new Stack<string>();
+            history.Push("google.com");
+            history.Push("github.com");
+            history.Push("stackoverflow.com");
+            history.Push("youtube.com");
+            history.Push("claude.ai");
+
+            // 2. The top of the stack is the page on screen.
+            Console.WriteLine($"Current page (Peek): {history.Peek()}");
+            Console.WriteLine($"Pages in history: {history.Count}");
+
+            // 3. Go back three times.
+            for (int i = 1; i <= 3; i++)
+            {
+                Console.WriteLine($"Back {i}: left {history.Pop()}");
+            }
+
+            // 4. The page we landed on.
+            Console.WriteLine($"Current page after going back: {history.Peek()}");
+
+            // 5. TryPop on an empty stack: drain it first, then try one more.
+            while (history.Count > 0)
+            {
+                history.Pop();
+            }
+
+            bool popped = history.TryPop(out string? page);
+            Console.WriteLine($"TryPop on the empty stack: {popped}, page = {page ?? "null"}");
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
