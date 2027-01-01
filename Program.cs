@@ -55,5 +55,56 @@ internal class Program
             Console.WriteLine();
         }
         #endregion
+        #region Question 2
+        // Exercise 2: Leaderboard
+        // Create a leaderboard that automatically sorts players by score.
+        // 1. Add: 500="Ahmed", 200="Sara", 800="Ali", 350="Mona"
+        // 2. Print all entries (they should be sorted by score automatically)
+        // 3. Access the first key and first value
+        // 4. Check if score 500 exists
+        // 5. Safely get the player with score 999
+        // 6. Remove the player with score 200 and print the updated list
+        {
+            // SortedDictionary keeps the keys ordered on every insert, so no manual sort.
+            var leaderboard = new SortedDictionary<int, string>();
+            leaderboard.Add(500, "Ahmed");
+            leaderboard.Add(200, "Sara");
+            leaderboard.Add(800, "Ali");
+            leaderboard.Add(350, "Mona");
+
+            // 2. Print all entries in score order.
+            Console.WriteLine("Leaderboard (sorted by score):");
+            foreach (KeyValuePair<int, string> entry in leaderboard)
+            {
+                Console.WriteLine($"  {entry.Key} = {entry.Value}");
+            }
+
+            // 3. First key and first value (the lowest score, because the keys are sorted).
+            Console.WriteLine($"First key: {leaderboard.Keys.First()}, first value: {leaderboard.Values.First()}");
+
+            // 4. Does score 500 exist?
+            Console.WriteLine($"Score 500 exists: {leaderboard.ContainsKey(500)}");
+
+            // 5. Safely get a score that does not exist: TryGetValue never throws.
+            if (leaderboard.TryGetValue(999, out string? player999))
+            {
+                Console.WriteLine($"Score 999 belongs to: {player999}");
+            }
+            else
+            {
+                Console.WriteLine("Score 999 belongs to: nobody (TryGetValue returned false)");
+            }
+
+            // 6. Remove score 200 and print the updated list.
+            bool removed = leaderboard.Remove(200);
+            Console.WriteLine($"Removed score 200: {removed}");
+            Console.WriteLine("Leaderboard after removal:");
+            foreach (KeyValuePair<int, string> entry in leaderboard)
+            {
+                Console.WriteLine($"  {entry.Key} = {entry.Value}");
+            }
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
