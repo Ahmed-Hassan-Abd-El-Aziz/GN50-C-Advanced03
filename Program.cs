@@ -208,5 +208,43 @@ internal class Program
             Console.WriteLine();
         }
         #endregion
+        #region Question 5
+        // Exercise 5: Print Queue Simulator
+        // Create a Queue<string> and enqueue 5 documents:
+        // "Report.pdf", "Invoice.pdf", "Letter.docx", "Resume.pdf", "Photo.jpg"
+        // 1. Print the queue contents and Count
+        // 2. Use Peek to see which document will print next (without removing)
+        // 3. Process the queue: Dequeue each document and print "Printing: [name]"
+        // 4. Try TryDequeue on the now-empty queue - what happens?
+        {
+            // Queue<T> is FIFO: the first document in is the first one printed.
+            var printQueue = new Queue<string>();
+            printQueue.Enqueue("Report.pdf");
+            printQueue.Enqueue("Invoice.pdf");
+            printQueue.Enqueue("Letter.docx");
+            printQueue.Enqueue("Resume.pdf");
+            printQueue.Enqueue("Photo.jpg");
+
+            // 1. Contents and count.
+            Console.WriteLine($"Queue: {string.Join(", ", printQueue)}");
+            Console.WriteLine($"Count: {printQueue.Count}");
+
+            // 2. Peek looks at the front without removing it.
+            Console.WriteLine($"Next to print (Peek): {printQueue.Peek()}");
+            Console.WriteLine($"Count after Peek: {printQueue.Count}");
+
+            // 3. Process the whole queue in order.
+            while (printQueue.Count > 0)
+            {
+                Console.WriteLine($"Printing: {printQueue.Dequeue()}");
+            }
+
+            // 4. TryDequeue on an empty queue returns false and gives null instead of throwing.
+            bool dequeued = printQueue.TryDequeue(out string? document);
+            Console.WriteLine($"TryDequeue on the empty queue: {dequeued}, document = {document ?? "null"}");
+            Console.WriteLine($"Count after TryDequeue: {printQueue.Count}");
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
