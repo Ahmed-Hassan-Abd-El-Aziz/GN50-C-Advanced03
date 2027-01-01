@@ -160,5 +160,53 @@ internal class Program
             Console.WriteLine();
         }
         #endregion
+        #region Question 4
+        // Exercise 4: Unique Email Validator
+        // Use a collection to manage unique email addresses.
+        // 1. Create a HashSet<string> with a case-insensitive comparer
+        // 2. Add: "ahmed@test.com", "AHMED@test.com", "sara@test.com", "Sara@Test.Com"
+        // 3. Print Count - how many are actually stored? Explain why.
+        // 4. Create two sets: Set A = {1,2,3,4,5} and Set B = {4,5,6,7,8}
+        // 5. Print the result of: UnionWith, IntersectWith, ExceptWith
+        // 6. Use IsSubsetOf to check if {1,2} is a subset of Set A
+        {
+            // 1. The comparer decides what "duplicate" means: here case does not count.
+            var emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            // 2. Add the four addresses.
+            emails.Add("ahmed@test.com");
+            emails.Add("AHMED@test.com");
+            emails.Add("sara@test.com");
+            emails.Add("Sara@Test.Com");
+
+            // 3. Count is 2: "AHMED@test.com" is the same string as "ahmed@test.com" to
+            //    OrdinalIgnoreCase, and "Sara@Test.Com" is the same as "sara@test.com".
+            //    The second Add of each pair returned false and stored nothing.
+            Console.WriteLine($"Stored emails count: {emails.Count}");
+            Console.WriteLine($"Stored emails: {string.Join(", ", emails)}");
+
+            // 4. Two sets of numbers.
+            var setA = new HashSet<int> { 1, 2, 3, 4, 5 };
+            var setB = new HashSet<int> { 4, 5, 6, 7, 8 };
+
+            // 5. Each set operation changes the set it is called on, so work on copies.
+            var union = new HashSet<int>(setA);
+            union.UnionWith(setB);
+            Console.WriteLine($"UnionWith    A | B = {{ {string.Join(", ", union.OrderBy(n => n))} }}");
+
+            var intersection = new HashSet<int>(setA);
+            intersection.IntersectWith(setB);
+            Console.WriteLine($"IntersectWith A & B = {{ {string.Join(", ", intersection.OrderBy(n => n))} }}");
+
+            var difference = new HashSet<int>(setA);
+            difference.ExceptWith(setB);
+            Console.WriteLine($"ExceptWith   A - B = {{ {string.Join(", ", difference.OrderBy(n => n))} }}");
+
+            // 6. Is {1,2} inside Set A?
+            var smallSet = new HashSet<int> { 1, 2 };
+            Console.WriteLine($"{{ 1, 2 }} is a subset of Set A: {smallSet.IsSubsetOf(setA)}");
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
