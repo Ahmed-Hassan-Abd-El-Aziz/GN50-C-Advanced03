@@ -106,5 +106,59 @@ internal class Program
             Console.WriteLine();
         }
         #endregion
+        #region Question 3
+        // Exercise 3: Phone Book
+        // Build a phone book application.
+        // 1. Create a collection with 4 contacts (name -> phone number)
+        // 2. Add a new contact using [] syntax (add or update)
+        // 3. Try adding a duplicate using .Add() - catch the exception and print the error
+        // 4. Try adding a duplicate using .TryAdd() - print whether it succeeded
+        // 5. Search for a contact that doesn't exist
+        // 6. Get a contact with a fallback of "Not Found"
+        // 7. Print all Keys on one line, then all Values on another line
+        {
+            // 1. Dictionary: unique keys, O(1) lookup by name.
+            var phoneBook = new Dictionary<string, string>
+            {
+                ["Ahmed"] = "01000000001",
+                ["Sara"] = "01000000002",
+                ["Ali"] = "01000000003",
+                ["Mona"] = "01000000004"
+            };
+
+            // 2. [] syntax adds when the key is new, and updates when it already exists.
+            phoneBook["Youssef"] = "01000000005";
+            Console.WriteLine($"Added Youssef with []: {phoneBook["Youssef"]}");
+            phoneBook["Ahmed"] = "01111111111";
+            Console.WriteLine($"Updated Ahmed with []: {phoneBook["Ahmed"]}");
+
+            // 3. .Add() throws when the key already exists.
+            try
+            {
+                phoneBook.Add("Sara", "01099999999");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"Add duplicate with .Add() threw: {ex.Message}");
+            }
+
+            // 4. .TryAdd() reports failure instead of throwing.
+            bool added = phoneBook.TryAdd("Sara", "01099999999");
+            Console.WriteLine($"TryAdd duplicate with .TryAdd() succeeded: {added}");
+
+            // 5. Search for a contact that does not exist.
+            string missing = "Nour";
+            Console.WriteLine($"Search for \"{missing}\" with ContainsKey: {phoneBook.ContainsKey(missing)}");
+            Console.WriteLine($"Search for \"{missing}\" with TryGetValue: {phoneBook.TryGetValue(missing, out string? found)} -> {found ?? "null"}");
+
+            // 6. Get a contact with a fallback value.
+            Console.WriteLine($"GetValueOrDefault(\"{missing}\") = {phoneBook.GetValueOrDefault(missing, "Not Found")}");
+
+            // 7. All keys on one line, then all values on another line.
+            Console.WriteLine($"Keys: {string.Join(", ", phoneBook.Keys)}");
+            Console.WriteLine($"Values: {string.Join(", ", phoneBook.Values)}");
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
